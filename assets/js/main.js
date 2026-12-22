@@ -1,161 +1,98 @@
-/*===== MENU SHOW =====*/ 
-const showMenu = (toggleId, navId) =>{
-    const toggle = document.getElementById(toggleId),
-    nav = document.getElementById(navId)
-
-    if(toggle && nav){
-        toggle.addEventListener('click', ()=>{
-            nav.classList.toggle('show')
-        })
-    }
-}
-showMenu('nav-toggle','nav-menu')
-
-/*==================== REMOVE MENU MOBILE ====================*/
-const navLink = document.querySelectorAll('.nav__link')
-
-function linkAction(){
-    const navMenu = document.getElementById('nav-menu')
-    // When we click on each nav__link, we remove the show-menu class
-    navMenu.classList.remove('show')
-}
-navLink.forEach(n => n.addEventListener('click', linkAction))
-
-/*==================== SCROLL SECTIONS ACTIVE LINK ====================*/
-const sections = document.querySelectorAll('section[id]')
-
-function scrollActive(){
-    const scrollY = window.pageYOffset
-    const isAtBottom = (window.innerHeight + window.pageYOffset) >= document.body.offsetHeight - 2;
-
-    sections.forEach((current, index) =>{
-        const sectionHeight = current.offsetHeight
-        const sectionTop = current.offsetTop - 50;
-        const sectionId = current.getAttribute('id')
-        const navLink = document.querySelector('.nav__menu a[href="#' + sectionId + '"]');
-        
-        if (navLink) {
-            if (isAtBottom) {
-                if (index === sections.length - 1) {
-                    navLink.classList.add('active');
-                } else {
-                    navLink.classList.remove('active');
-                }
-            } else {
-                if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
-                    navLink.classList.add('active')
-                }else{
-                    navLink.classList.remove('active')
-                }
-            }
-        }
-    })
-}
-window.addEventListener('scroll', scrollActive)
-
-/*==================== DARK LIGHT THEME ====================*/ 
-const themeButton = document.getElementById('theme-button')
-const darkTheme = 'dark-theme'
-const iconTheme = 'bx-sun'
-
-// Previously selected topic (if user selected)
-const selectedTheme = localStorage.getItem('selected-theme')
-const selectedIcon = localStorage.getItem('selected-icon')
-
-// We obtain the current theme that the interface has by validating the dark-theme class
-const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light'
-const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'bx-moon' : 'bx-sun'
-
-// We validate if the user previously chose a topic
-if (selectedTheme) {
-  // If the validation is fulfilled, we ask what the issue was to know if we activated or deactivated the dark
-  document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme)
-  themeButton.classList[selectedIcon === 'bx-moon' ? 'add' : 'remove'](iconTheme)
+const root = document.documentElement
+// localStorage can be unavailable (private windows): never let that break the page
+const store = {
+  get(key) { try { return localStorage.getItem(key) } catch (e) { return null } },
+  set(key, value) { try { localStorage.setItem(key, value) } catch (e) {} }
 }
 
-// Activate / deactivate the theme manually with the button
-themeButton.addEventListener('click', () => {
-    // Add or remove the dark / icon theme
-    document.body.classList.toggle(darkTheme)
-    themeButton.classList.toggle(iconTheme)
-    // We save the theme and the current icon that the user chose
-    localStorage.setItem('selected-theme', getCurrentTheme())
-    localStorage.setItem('selected-icon', getCurrentIcon())
-    updateWeatherWidgets()
-})
-
-/*==================== WEATHER WIDGET THEME ====================*/
-function updateWeatherWidgets() {
-    const meteogram = document.getElementById('meteogram-widget')
-    if (!meteogram) return
-
-    const isDark = document.body.classList.contains(darkTheme)
-    meteogram.src = isDark ? meteogram.dataset.srcDark : meteogram.dataset.srcLight
-}
-
-// Apply on page load
-updateWeatherWidgets()
-
-/*==================== LANGUAGE SWITCH (EN / ES) ====================*/
+/* ===== Language (EN / ES) =====
+   Write the English in the HTML and the Spanish in data-es (HTML allowed).
+   Also available: data-es-alt for images and data-es-label for aria-label. */
 const langButton = document.getElementById('lang-button')
-const translatableNodes = document.querySelectorAll('[data-en], [data-en-html]')
+const themeButton = document.getElementById('theme-button')
+const nodes = [...document.querySelectorAll('[data-es]')].map(el => ({ el, en: el.innerHTML }))
+const alts = [...document.querySelectorAll('[data-es-alt]')].map(el => ({ el, en: el.alt }))
+const labels = [...document.querySelectorAll('[data-es-label]')].map(el => ({ el, en: el.getAttribute('aria-label') }))
 
 function applyLanguage(lang) {
-    translatableNodes.forEach(node => {
-        if (node.dataset.enHtml || node.dataset.esHtml) {
-            const html = lang === 'es' ? node.dataset.esHtml : node.dataset.enHtml
-            if (html) node.innerHTML = html
-        } else {
-            const text = lang === 'es' ? node.dataset.es : node.dataset.en
-            if (text) node.textContent = text
-        }
-    })
-
-    document.documentElement.lang = lang
-    // The button shows the language you'd switch TO
-    langButton.textContent = lang === 'es' ? 'EN' : 'ES'
-    localStorage.setItem('selected-lang', lang)
+  const es = lang === 'es'
+  nodes.forEach(({ el, en }) => { el.innerHTML = es ? el.dataset.es : en })
+  alts.forEach(({ el, en }) => { el.alt = es ? el.dataset.esAlt : en })
+  labels.forEach(({ el, en }) => { el.setAttribute('aria-label', es ? el.dataset.esLabel : en) })
+  root.lang = lang
+  // Both buttons name what you switch to
+  langButton.textContent = es ? 'EN' : 'ES'
+  langButton.setAttribute('aria-label', es ? 'Switch to English' : 'Cambiar a español')
+  labelTheme()
+  store.set('selected-lang', lang)
 }
+langButton.addEventListener('click', () => applyLanguage(root.lang === 'es' ? 'en' : 'es'))
 
-// Use the previously selected language, or default to English
-const selectedLang = localStorage.getItem('selected-lang') || 'en'
-applyLanguage(selectedLang)
-
-langButton.addEventListener('click', () => {
-    const currentLang = document.documentElement.lang === 'es' ? 'es' : 'en'
-    applyLanguage(currentLang === 'es' ? 'en' : 'es')
+/* ===== Theme ===== */
+const isDark = () => root.dataset.theme !== 'light'
+function labelTheme() {
+  const es = root.lang === 'es'
+  themeButton.textContent = isDark() ? (es ? 'Claro' : 'Light') : (es ? 'Oscuro' : 'Dark')
+}
+function updateWeatherWidget() {
+  const meteogram = document.getElementById('meteogram-widget')
+  if (meteogram) meteogram.src = isDark() ? meteogram.dataset.srcDark : meteogram.dataset.srcLight
+}
+themeButton.addEventListener('click', () => {
+  root.dataset.theme = isDark() ? 'light' : 'dark'
+  store.set('selected-theme', root.dataset.theme)
+  labelTheme()
+  updateWeatherWidget()
+  document.dispatchEvent(new Event('themechange'))
 })
 
-/*===== SCROLL REVEAL ANIMATION =====*/
-const sr = ScrollReveal({
-    origin: 'top',
-    distance: '60px',
-    duration: 1000,
-    delay: 200,
-//     reset: true
-});
+applyLanguage(store.get('selected-lang') === 'es' ? 'es' : 'en')
+updateWeatherWidget()
 
-sr.reveal('.home__data, .about__img, .skills__subtitle, .skills__text, .tools__section-title',{});
-sr.reveal('.home__img, .about__subtitle, .about__text, .skills__img, .weather__widget-box, .tools__link-card',{delay: 400});
-sr.reveal('a.home__social-icon',{ interval: 200});
-sr.reveal('.skills__data, .contact__input',{interval: 200}); 
+/* ===== Highlight the current section in the menu ===== */
+const links = [...document.querySelectorAll('.nav a[href^="#"]')]
+if (links.length) {
+  const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) links.forEach(a => a.classList.toggle('active', a.hash === '#' + entry.target.id))
+  }), { rootMargin: '-45% 0px -50%' })
+  document.querySelectorAll('section[id]').forEach(s => watcher.observe(s))
+}
 
-/*==================== PORTFOLIO TABS ====================*/
-const tabs = document.querySelectorAll('.work__tab');
-const tabContents = document.querySelectorAll('.work__content');
+/* ===== Gallery viewer: a click shows the image here; without JS it opens the file ===== */
+const list = document.getElementById('viewer-list')
+if (list) {
+  const frame = document.getElementById('viewer-link')
+  const img = document.getElementById('viewer-img')
+  list.addEventListener('click', e => {
+    const a = e.target.closest('a')
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return
+    e.preventDefault()
+    list.querySelector('[aria-current]').removeAttribute('aria-current')
+    a.setAttribute('aria-current', 'true')
+    const next = new Image()
+    next.onload = () => {
+      if (!a.hasAttribute('aria-current')) return // another object was picked meanwhile
+      img.src = next.src
+      img.alt = a.querySelector('b').textContent
+      frame.href = a.href
+      frame.classList.remove('readout')
+      void frame.offsetWidth
+      frame.classList.add('readout')
+      if (innerWidth <= 760) frame.scrollIntoView({ block: 'start' })
+    }
+    next.src = a.dataset.web
+  })
+}
 
-tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-        const target = document.querySelector(tab.dataset.target);
-
-        tabContents.forEach(tabContent => {
-            tabContent.classList.remove('work__content-active');
-        });
-        target.classList.add('work__content-active');
-
-        tabs.forEach(tab => {
-            tab.classList.remove('work__tab-active');
-        });
-        tab.classList.add('work__tab-active');
-    });
-});
+/* ===== Video: load YouTube only on request ===== */
+const video = document.querySelector('[data-video]')
+if (video) video.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return
+  e.preventDefault()
+  const frame = document.createElement('iframe')
+  frame.src = `https://www.youtube-nocookie.com/embed/${video.dataset.video}?autoplay=1`
+  frame.title = 'Bling Bling Universe'
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+  frame.allowFullscreen = true
+  video.replaceWith(frame)
+})

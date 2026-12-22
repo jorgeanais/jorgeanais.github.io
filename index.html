@@ -1,326 +1,175 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jorge Anais Vilchez, astronomer</title>
+    <meta name="description" content="Jorge Anais Vilchez is an astronomer from Chile who applies machine learning to large astronomical surveys.">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/departure-mono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <!-- Apply the saved theme before the first paint -->
+    <script>try { if (localStorage.getItem('selected-theme') === 'light') document.documentElement.dataset.theme = 'light' } catch (e) {}</script>
+</head>
+<body>
+    <a class="skip" href="#main" data-es="Saltar al contenido">Skip to content</a>
+    <header class="top">
+        <a class="logo" href="index.html">#Astro</a>
+        <nav class="nav" aria-label="Main">
+            <a href="#about" data-es="Sobre mí">About</a>
+            <a href="#research" data-es="Investigación">Research</a>
+            <a href="#gallery" data-es="Galería">Gallery</a>
+            <a href="#teaching" data-es="Docencia">Teaching</a>
+            <a href="#outreach" data-es="Divulgación">Outreach</a>
+        </nav>
+        <div class="switches">
+            <button id="lang-button" type="button">ES</button>
+            <button id="theme-button" type="button">Light</button>
+        </div>
+    </header>
 
-        <link rel="stylesheet" href="assets/css/styles.css">
+    <main id="main">
+        <!-- ===== HOME ===== -->
+        <section class="hero" id="home">
+            <canvas id="hero-canvas" role="img" aria-label="Jorge in front of the Swope Telescope dome, with the star cluster Omega Centauri behind" data-es-label="Jorge frente a la cúpula del Telescopio Swope, con el cúmulo estelar Omega Centauri detrás"></canvas>
+            <div class="hero__text">
+                <h1>Jorge Anais Vilchez</h1>
+                <p data-es="Astrónomo chileno. Aplico inteligencia artificial a los grandes sondeos astronómicos.">Astronomer from Chile. I apply artificial intelligence to massive astronomical surveys.</p>
+                <p class="buttons">
+                    <a class="button" href="https://raw.githubusercontent.com/jorgeanais/cv/main/output/pdf/cv_jorge_anais_en.pdf" data-es="CV en inglés" target="_blank" rel="noopener noreferrer">CV in English</a>
+                    <a class="button" href="https://raw.githubusercontent.com/jorgeanais/cv/main/output/pdf/cv_jorge_anais_es.pdf" data-es="CV en español" target="_blank" rel="noopener noreferrer">CV in Spanish</a>
+                    <a class="button button--plain" href="https://github.com/jorgeanais" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </p>
+            </div>
+            <div class="colorbar">
+                <label for="stretch" data-es="Ajusta la imagen">Adjust the image</label>
+                <input id="stretch" type="range" min="-60" max="60" value="0">
+            </div>
+        </section>
 
-        <!-- =====BOX ICONS===== -->
-        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
-
-        <title>Jorge Anais</title>
-    </head>
-    <body>
-        <!--===== HEADER =====-->
-        <header class="l-header">
-            <nav class="nav bd-grid">
+        <!-- ===== ABOUT ===== -->
+        <section class="section" id="about">
+            <div class="wrap about">
                 <div>
-                    <a href="#" class="nav__logo">#Astro</a>
+                    <h2 data-es="¡Quihubo!">Quihubo!</h2>
+                    <p data-es='Soy astrónomo chileno. Mi interés de investigación consiste en aplicar inteligencia artificial a la astronomía, algo que se ha vuelto muy importante en los últimos años para aprovechar al máximo los grandes sondeos astronómicos.'>I am an astronomer from Chile. My research interest involves applying artificial intelligence to astronomy, which has become very important in recent years to take full advantage of the massive astronomical surveys.</p>
+                    <p data-es='Obtuve mi grado de magíster en la <a href="https://www.astro.uantof.cl/">Universidad de Antofagasta</a>, Chile, buscando cúmulos estelares en el extremo lejano de la barra galáctica mediante algoritmos de aprendizaje no supervisado. Actualmente curso un doctorado en la misma universidad, trabajando con el Dr. Javier Alonso García en la caracterización de la Galaxia Enana Esferoidal de Sagitario a bajas latitudes galácticas.'>I got my master's degree at <a href="https://www.astro.uantof.cl/">Universidad de Antofagasta</a>, Chile, searching for stellar clusters at the far end of the Galactic bar using unsupervised machine learning algorithms. I am currently pursuing a PhD at the same university, working with Dr. Javier Alonso García on the characterization of the Sagittarius Dwarf Spheroidal Galaxy at low Galactic latitudes.</p>
                 </div>
+                <img src="assets/img/web/nieve.webp" width="692" height="692" loading="lazy" alt="Jorge reflected in a round road mirror, with snowy mountains around" data-es-alt="Jorge reflejado en un espejo de camino, rodeado de montañas nevadas">
+            </div>
+        </section>
 
-                <div class="nav__menu" id="nav-menu">
-                    <ul class="nav__list">
-                        <li class="nav__item"><a href="#home" class="nav__link active" data-en="Home" data-es="Inicio">Home</a></li>
-                        <li class="nav__item"><a href="#about" class="nav__link" data-en="About" data-es="Sobre mí">About</a></li>
-                        <!-- <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li> -->
-                        <li class="nav__item"><a href="#work" class="nav__link" data-en="Portfolio" data-es="Portafolio">Portfolio</a></li>
-                        <!-- <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li> -->
+        <!-- Old links to #work still land here -->
+        <div id="work"></div>
+
+        <!-- ===== RESEARCH ===== -->
+        <section class="section section--violet" id="research">
+            <div class="wrap">
+                <h2 data-es="Investigación">Research</h2>
+                <div class="papers">
+                    <a class="paper paper--wide" href="https://www.dropbox.com/scl/fi/6wthv8bozqv7yvf29rf93/PosterLARIM2023_JorgeAnais.pdf?rlkey=2lu49yeavopdhntuuoppuk9vz&st=hf4119be&dl=0" target="_blank" rel="noopener noreferrer">
+                        <img class="paper__plot" src="assets/img/web/sgr_decontam.webp" width="1420" height="1359" loading="lazy" alt="Nine density maps isolating the Sagittarius galaxy from foreground stars" data-es-alt="Nueve mapas de densidad que separan la galaxia de Sagitario de las estrellas en primer plano">
+                        <span><b data-es="La galaxia enana de Sagitario a bajas latitudes galácticas">The Sagittarius dwarf galaxy at low Galactic latitudes</b>
+                        <span data-es="Tesis doctoral, póster LARIM 2023">PhD thesis, LARIM 2023 poster</span></span>
+                    </a>
+                    <a class="paper" href="https://drive.google.com/file/d/1OcrNnFa7S-o3oVHwSqg-SB1IkH94lpzt/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/img/web/cluster_0789.webp" width="877" height="877" loading="lazy" alt="Crowded star field from the master's thesis" data-es-alt="Campo estelar denso de la tesis de magíster">
+                        <span><b data-es="Cúmulos estelares en el extremo lejano de la barra galáctica">Star clusters at the far end of the Galactic bar</b>
+                        <span data-es="Tesis de magíster">Master's thesis</span></span>
+                    </a>
+                </div>
+                <p class="papers__more"><a class="button" href="https://scixplorer.org/public-libraries/veXcb7VPROqU0r03axnXkg" data-es="Ver mis publicaciones en NASA ADS" target="_blank" rel="noopener noreferrer">See my publications on NASA ADS</a></p>
+            </div>
+        </section>
+
+        <!-- ===== GALLERY =====
+             To add an object: put the full image in assets/img/imagenes_swope/, a ~1200 px square
+             copy in assets/img/web/, and copy one <li> below. -->
+        <section class="section section--night" id="gallery">
+            <div class="wrap">
+                <h2 data-es="Observaciones con el Telescopio Swope">Observations with the Swope Telescope</h2>
+                <p class="lead" data-es="Selección de imágenes astronómicas obtenidas con el Telescopio Swope en el Observatorio Las Campanas y procesadas por mí. El campo de visión del telescopio (unos 0,5° × 0,5°, comparable al área que cubre la uña del dedo meñique al extender el brazo hacia el cielo) permite apreciar el tamaño relativo de los objetos en el cielo.">A selection of astronomical images obtained with the Swope Telescope at Las Campanas Observatory and processed by me. The telescope's field of view (about 0.5° × 0.5°, comparable to the area covered by the nail of your little finger at arm's length) lets you appreciate the relative size of objects in the sky.</p>
+                <div class="viewer">
+                    <a class="viewer__image" id="viewer-link" href="assets/img/imagenes_swope/NGC3372.webp" target="_blank" rel="noopener noreferrer">
+                        <img id="viewer-img" src="assets/img/web/ngc3372.webp" width="1200" height="1200" loading="lazy" alt="NGC 3372">
+                        <span data-es="Abrir en tamaño completo">Open full size</span>
+                    </a>
+                    <ul class="viewer__list" id="viewer-list">
+                    <li><a href="assets/img/imagenes_swope/NGC3372.webp" data-web="assets/img/web/ngc3372.webp" aria-current="true" target="_blank" rel="noopener noreferrer">
+                        <b>NGC 3372</b> <span data-es="Nebulosa de Carina">Carina Nebula</span></a></li>
+                    <li><a href="assets/img/imagenes_swope/NGC5236.webp" data-web="assets/img/web/ngc5236.webp" target="_blank" rel="noopener noreferrer">
+                        <b>NGC 5236</b> <span data-es="M83, galaxia espiral en Hidra">M83, spiral galaxy in Hydra</span></a></li>
+                    <li><a href="assets/img/imagenes_swope/NGC5128.webp" data-web="assets/img/web/ngc5128.webp" target="_blank" rel="noopener noreferrer">
+                        <b>NGC 5128</b> <span data-es="Centaurus A, galaxia activa">Centaurus A, active galaxy</span></a></li>
+                    <li><a href="assets/img/imagenes_swope/30%20Doradus.webp" data-web="assets/img/web/30-doradus.webp" target="_blank" rel="noopener noreferrer">
+                        <b>30 Doradus</b> <span data-es="Nebulosa de la Tarántula">Tarantula Nebula</span></a></li>
+                    <li><a href="assets/img/imagenes_swope/NGC1532.webp" data-web="assets/img/web/ngc1532.webp" target="_blank" rel="noopener noreferrer">
+                        <b>NGC 1532</b> <span data-es="Galaxia espiral en Erídano">Spiral galaxy in Eridanus</span></a></li>
+                    <li><a href="assets/img/imagenes_swope/NGC5139.webp" data-web="assets/img/web/ngc5139.webp" target="_blank" rel="noopener noreferrer">
+                        <b>NGC 5139</b> <span data-es="Omega Centauri, cúmulo globular">Omega Centauri, globular cluster</span></a></li>
+                    <li><a href="assets/img/imagenes_swope/NGC2207.webp" data-web="assets/img/web/ngc2207.webp" target="_blank" rel="noopener noreferrer">
+                        <b>NGC 2207</b> <span data-es="Galaxias en interacción en Canis Major">Interacting galaxies in Canis Major</span></a></li>
+                    <li><a href="assets/img/imagenes_swope/m54.webp" data-web="assets/img/web/m54.webp" target="_blank" rel="noopener noreferrer">
+                        <b>M54</b> <span data-es="Cúmulo globular en Sagitario">Globular cluster in Sagittarius</span></a></li>
+                    <li><a href="assets/img/imagenes_swope/Messier42.webp" data-web="assets/img/web/messier42.webp" target="_blank" rel="noopener noreferrer">
+                        <b>Messier 42</b> <span data-es="Nebulosa de Orión">Orion Nebula</span></a></li>
                     </ul>
                 </div>
-
-                <div class="nav__btns">
-                    <!-- Language switch button -->
-                    <span class="change-lang" id="lang-button" title="Switch language / Cambiar idioma">ES</span>
-
-                    <!-- Theme change button -->
-                    <i class='bx bx-moon change-theme' id="theme-button"></i>
-
-                    <div class="nav__toggle" id="nav-toggle">
-                        <i class='bx bx-menu'></i>
-                    </div>
+                <div class="site-photos">
+                    <figure><a href="assets/img/imagenes_swope/telescopio_swope_1.webp" target="_blank" rel="noopener noreferrer"><img src="assets/img/web/telescopio_swope_1.webp" width="1200" height="900" loading="lazy" alt="Swope Telescope dome at sunset" data-es-alt="Cúpula del Telescopio Swope al atardecer"></a>
+                        <figcaption data-es="El Telescopio Swope">The Swope Telescope</figcaption></figure>
+                    <figure><a href="assets/img/imagenes_swope/telescopio_swope_2.webp" target="_blank" rel="noopener noreferrer"><img src="assets/img/web/telescopio_swope_2.webp" width="1200" height="900" loading="lazy" alt="Telescope and open dome seen from inside" data-es-alt="El telescopio y la cúpula abierta vistos desde dentro"></a>
+                        <figcaption data-es="Dentro de la cúpula">Inside the dome</figcaption></figure>
+                    <figure><a href="assets/img/imagenes_swope/yo.webp" target="_blank" rel="noopener noreferrer"><img src="assets/img/web/yo.webp" width="1200" height="900" loading="lazy" alt="Jorge at the telescope control desk" data-es-alt="Jorge en el puesto de control del telescopio"></a>
+                        <figcaption data-es="En la sala de control">In the control room</figcaption></figure>
                 </div>
-            </nav>
-        </header>
+            </div>
+        </section>
 
-        <main class="l-main">
-            <!--===== HOME =====-->
-            <section class="home bd-grid" id="home">
-                <div class="home__data">
-                    <h1 class="home__title"
-                        data-en-html="Hi,<br>I'am <span class=&quot;home__title-color&quot;>Jorge</span><br><span class=&quot;home__subtitle-color&quot;>Anais Vilchez</span>"
-                        data-es-html="Hola,<br>Soy <span class=&quot;home__title-color&quot;>Jorge</span><br><span class=&quot;home__subtitle-color&quot;>Anais Vilchez</span>">Hi,<br>I'am <span class="home__title-color">Jorge</span><br><span class="home__subtitle-color">Anais Vilchez</span> </h1>
-
-                    <!-- <a href="#" class="button">Contact</a> -->
+        <!-- ===== TEACHING ===== -->
+        <section class="section" id="teaching">
+            <div class="wrap split">
+                <div>
+                    <h2 data-es="Docencia">Teaching</h2>
+                    <p data-es="Actualmente trabajo como profesor adjunto en Duoc UC, donde imparto Machine Learning, Big Data y Deep Learning para estudiantes de ingeniería en informática. En este rol, me enfoco en guiar a los estudiantes a través de conceptos complejos, desarrollando currículos prácticos y basados en proyectos con frameworks modernos como PyTorch y Keras.">Currently, I work as an Assistant Professor at Duoc UC, where I teach Machine Learning, Big Data, and Deep Learning for informatics engineering students. In this role, I focus on guiding students through complex concepts by developing hands-on, project-based curricula using modern frameworks like PyTorch and Keras.</p>
                 </div>
-
-                <div class="home__social">
-                    <!-- <a href="https://www.linkedin.com/in/jorge-anais-vilchez-3b9263a0/" class="home__social-icon"><i class='bx bxl-linkedin'></i></a>-->
-                    <a href="https://github.com/jorgeanais" class="home__social-icon"><i class='bx bxl-github' ></i></a>
-                    <a href="https://raw.githubusercontent.com/jorgeanais/cv/main/output/pdf/cv_jorge_anais_en.pdf" class="home__social-icon" target="_blank" rel="noopener noreferrer">🇬🇧 CV</a>
-                    <a href="https://raw.githubusercontent.com/jorgeanais/cv/main/output/pdf/cv_jorge_anais_es.pdf" class="home__social-icon" target="_blank" rel="noopener noreferrer">🇨🇱 CV</a>
-                </div>
-
-                <div class="home__img">
-                    <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                        <mask id="mask0" mask-type="alpha">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                        </mask>
-                        <g mask="url(#mask0)">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                            <image class="home__blob-img" x="50" y="110" href="assets/img/dome.png"/>
-                        </g>
-                    </svg> 
-                </div>
-            </section>
-
-            <!--===== ABOUT =====-->
-            <section class="about section " id="about">
-                <h2 class="section-title" data-en="About" data-es="Sobre mí">About</h2>
-
-                <div class="about__container bd-grid">
-                    <div class="about__img">
-                        <img src="assets/img/nieve.png" alt="Master's thesis">
-                    </div>
-                    
-                    <div>
-                        <h2 class="about__subtitle" data-en="Quihubo!" data-es="¡Quihubo!">Quihubo!</h2>
-                        <p class="about__text"
-                            data-en-html="I am an astronomer from Chile. My research interest involves applying artificial intelligence to Astronomy, which has become very important in recent years to take full advantage of the massive astronomical surveys. I got my master's degree at <a href=&quot;https://www.astro.uantof.cl/&quot;>Universidad de Antofagasta</a>, Chile, searching stellar clusters at the far end of the Galactic bar using unsupervised machine learning algorithms. I am currently pursuing a PhD at the same university working with Dr. Javier Alonso García on the characterization of the Sagittarius Dwarf Spheroidal Galaxy at low galactic latitudes."
-                            data-es-html="Soy astrónomo chileno. Mi interés de investigación consiste en aplicar inteligencia artificial a la astronomía, algo que se ha vuelto muy importante en los últimos años para aprovechar al máximo los grandes sondeos astronómicos. Obtuve mi grado de magíster en la <a href=&quot;https://www.astro.uantof.cl/&quot;>Universidad de Antofagasta</a>, Chile, buscando cúmulos estelares en el extremo lejano de la barra galáctica mediante algoritmos de aprendizaje no supervisado. Actualmente curso un doctorado en la misma universidad, trabajando con el Dr. Javier Alonso García en la caracterización de la Galaxia Enana Esferoidal de Sagitario a bajas latitudes galácticas.">I am an astronomer from Chile. My research interest involves applying
-                            artificial intelligence to Astronomy, which has become very important in recent years to take full
-                            advantage of the massive astronomical surveys. I got my master's degree at 
-                            <a href="https://www.astro.uantof.cl/">Universidad de Antofagasta</a>,
-                            Chile, searching stellar clusters at the far end of the Galactic bar using unsupervised machine
-                            learning algorithms. I am currently pursuing a PhD at the same university working with Dr. Javier Alonso García
-                            on the characterization of the Sagittarius Dwarf Spheroidal Galaxy at low galactic latitudes.</p>     
-                    </div>                                   
-                </div>
-            </section>
-
-            <!--===== SKILLS =====-->
-            <!-- <section class="skills section" id="skills">
-                <h2 class="section-title">Skills</h2>
-
-                <div class="skills__container bd-grid">          
-                    <div>
-                        <h2 class="skills__subtitle">Profesional Skills</h2>
-                        <p class="skills__text">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Velit optio id vero amet, alias architecto consectetur error eum eaque sit.</p>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-html5 skills__icon'></i>
-                                <span class="skills__name">HTML5</span>
-                            </div>
-                            <div class="skills__bar skills__html">
-
-                            </div>
-                            <div>
-                                <span class="skills__percentage">95%</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-css3 skills__icon'></i>
-                                <span class="skills__name">CSS3</span>
-                            </div>
-                            <div class="skills__bar skills__css">
-                                
-                            </div>
-                            <div>
-                                <span class="skills__percentage">85%</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxl-javascript skills__icon' ></i>
-                                <span class="skills__name">JAVASCRIPT</span>
-                            </div>
-                            <div class="skills__bar skills__js">
-                                
-                            </div>
-                            <div>
-                                <span class="skills__percentage">65%</span>
-                            </div>
-                        </div>
-                        <div class="skills__data">
-                            <div class="skills__names">
-                                <i class='bx bxs-paint skills__icon'></i>
-                                <span class="skills__name">UX/UI</span>
-                            </div>
-                            <div class="skills__bar skills__ux">
-                                
-                            </div>
-                            <div>
-                                <span class="skills__percentage">85%</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div>              
-                        <img src="assets/img/work3.jpg" alt="" class="skills__img">
-                    </div>
-                </div>
-            </section> -->
-
-            <!--===== WORK =====-->
-            <section class="work section" id="work">
-                <h2 class="section-title" data-en="Portfolio" data-es="Portafolio">Portfolio</h2>
-
-                <div class="work__tabs">
-                    <span class="work__tab work__tab-active" data-target="#research" data-en="Research" data-es="Investigación">Research</span>
-                    <span class="work__tab" data-target="#swope" data-en="Gallery" data-es="Galería">Gallery</span>
-                    <span class="work__tab" data-target="#teaching" data-en="Teaching" data-es="Docencia">Teaching</span>
-                    <span class="work__tab" data-target="#outreach" data-en="Outreach" data-es="Divulgación">Outreach</span>
-                </div>
-
-                <div class="work__content swope__content bd-grid" id="swope">
-                    <div class="swope__intro">
-                        <img src="assets/img/imagenes_swope/yo.webp" alt="Jorge Anais operating the Swope telescope">
-                        <div>
-                            <h3 class="tab__subtitle" data-en="Observations with the Swope Telescope" data-es="Observaciones con el Telescopio Swope">Observations with the Swope Telescope</h3>
-                            <p class="tab__text"
-                                data-en="A selection of astronomical images obtained with the Swope Telescope at the Las Campanas Observatory and processed by me. The telescope's field of view (about 0.5° × 0.5°, comparable to the area covered by the fingernail of the little finger when extending the arm towards the sky) allows one to appreciate the relative size of objects in the sky."
-                                data-es="Selección de imágenes astronómicas obtenidas con el Telescopio Swope en el Observatorio Las Campanas y procesadas por mi. El campo de visión del telescopio (unos 0,5° × 0,5°, comparable al área que cubre la uña del dedo meñique al extender el brazo hacia el cielo) permite apreciar el tamaño relativo de los objetos en el cielo.">A selection of astronomical images obtained with the Swope Telescope at the Las Campanas Observatory and processed by me. The telescope's field of view (0.5° x 0.5°) allows one to appreciate the relative size of objects in the sky.</p>
-                        </div>
-                    </div>
-
-                    <div class="swope__gallery">
-                        <a class="swope__card" href="assets/img/imagenes_swope/NGC3372.webp" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/img/imagenes_swope/NGC3372.webp" alt="NGC 3372 observed with the Swope Telescope">
-                            <span data-en="NGC 3372" data-es="NGC 3372">NGC 3372</span>
-                        </a>
-                        <a class="swope__card" href="assets/img/imagenes_swope/NGC5236.webp" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/img/imagenes_swope/NGC5236.webp" alt="NGC 5236 observed with the Swope Telescope">
-                            <span data-en="NGC 5236" data-es="NGC 5236">NGC 5236</span>
-                        </a>
-                        <a class="swope__card" href="assets/img/imagenes_swope/NGC5128.webp" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/img/imagenes_swope/NGC5128.webp" alt="NGC 5128 observed with the Swope Telescope">
-                            <span data-en="NGC 5128" data-es="NGC 5128">NGC 5128</span>
-                        </a>
-                        <a class="swope__card" href="assets/img/imagenes_swope/30 Doradus.webp" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/img/imagenes_swope/30 Doradus.webp" alt="30 Doradus observed with the Swope Telescope">
-                            <span data-en="30 Doradus" data-es="30 Doradus">30 Doradus</span>
-                        </a>
-                        <a class="swope__card" href="assets/img/imagenes_swope/NGC1532.webp" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/img/imagenes_swope/NGC1532.webp" alt="NGC 1532 observed with the Swope Telescope">
-                            <span data-en="NGC 1532" data-es="NGC 1532">NGC 1532</span>
-                        </a>
-                        <a class="swope__card" href="assets/img/imagenes_swope/NGC5139.webp" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/img/imagenes_swope/NGC5139.webp" alt="NGC 5139 observed with the Swope Telescope">
-                            <span data-en="NGC 5139" data-es="NGC 5139">NGC 5139</span>
-                        </a>
-                        <a class="swope__card" href="assets/img/imagenes_swope/NGC2207.webp" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/img/imagenes_swope/NGC2207.webp" alt="NGC 2207 observed with the Swope Telescope">
-                            <span data-en="NGC 2207" data-es="NGC 2207">NGC 2207</span>
-                        </a>
-                        <!--===== NGC4993 
-                        <a class="swope__card" href="assets/img/imagenes_swope/NGC4993_kilonova_inv.webp" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/img/imagenes_swope/NGC4993_kilonova_inv.webp" alt="NGC 4993 kilonova observed with the Swope Telescope">
-                            <span data-en="NGC 4993 (Kilonova)" data-es="NGC 4993 (Kilonova)">NGC 4993 (Kilonova)</span>
-                        </a>
-                        =====-->
-                        <a class="swope__card" href="assets/img/imagenes_swope/m54.webp" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/img/imagenes_swope/m54.webp" alt="M54 observed with the Swope Telescope">
-                            <span data-en="M54" data-es="M54">M54</span>
-                        </a>
-                        <a class="swope__card" href="assets/img/imagenes_swope/Messier42.webp" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/img/imagenes_swope/Messier42.webp" alt="Messier 42 observed with the Swope Telescope">
-                            <span data-en="Messier 42" data-es="Messier 42">Messier 42</span>
-                        </a>
-                    </div>
-
-                    <div class="swope__observatory">
-                        <a class="swope__card" href="assets/img/imagenes_swope/telescopio_swope_1.webp" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/img/imagenes_swope/telescopio_swope_1.webp" alt="The Swope Telescope at Las Campanas Observatory">
-                            <span data-en="The Swope Telescope" data-es="El Telescopio Swope">The Swope Telescope</span>
-                        </a>
-                        <a class="swope__card" href="assets/img/imagenes_swope/telescopio_swope_2.webp" target="_blank" rel="noopener noreferrer">
-                            <img src="assets/img/imagenes_swope/telescopio_swope_2.webp" alt="Inside the Swope Telescope dome">
-                            <span data-en="Inside the dome" data-es="Dentro de la cúpula">Inside the dome</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="work__content work__content-active work__container bd-grid" id="research">
-                    <a href="https://www.dropbox.com/scl/fi/6wthv8bozqv7yvf29rf93/PosterLARIM2023_JorgeAnais.pdf?rlkey=2lu49yeavopdhntuuoppuk9vz&st=hf4119be&dl=0" class="work__img" target="_blank" rel="noopener noreferrer">
-                        <img src="assets/img/sgr_decontam.png" alt="PhD thesis"> <span data-en="PhD thesis (Poster)" data-es="Tesis doctoral (Póster)">PhD thesis (Poster)</span>
-                    </a>
-                    <a href="https://drive.google.com/file/d/1OcrNnFa7S-o3oVHwSqg-SB1IkH94lpzt/view?usp=sharing" class="work__img" target="_blank" rel="noopener noreferrer">
-                        <img src="assets/img/cluster_0789_0.png" alt="Master's thesis"> <span data-en="Master's thesis" data-es="Tesis de magíster">Master's thesis</span>
-                    </a>
-                    <a href="https://scixplorer.org/public-libraries/veXcb7VPROqU0r03axnXkg" class="work__img" target="_blank" rel="noopener noreferrer" style="display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--first-color); color: #fff; font-weight: var(--font-semi); text-align: center; padding: 2rem;">
-                        <img src="assets/img/scix-logo.svg" alt="SciXplorer logo" style="width: min(168px, 100%); height: auto; margin-bottom: 1rem;">
-                        <span data-en="NASA ADS Publications" data-es="Publicaciones en NASA ADS">NASA ADS Publications</span>
-                    </a>
-                </div>
-
-                <div class="work__content bd-grid" id="teaching" style="margin-top: 2rem;">
-                    <div>
-                        <h3 class="tab__subtitle" style="text-align: left; margin-bottom: 1rem;" data-en="Academic Teaching &amp; Course Development" data-es="Docencia Universitaria y Desarrollo de Cursos">Academic Teaching &amp; Course Development</h3>
-                        <p class="tab__text" style="text-align: left; margin-bottom: 2rem;"
-                            data-en="Currently, I work as an Assistant Professor at Duoc UC, where I teach Machine Learning, Big Data, and Deep Learning for informatics engineering students. In this role, I focus on guiding students through complex concepts by developing hands-on, project-based curricula utilizing modern frameworks like PyTorch and Keras."
-                            data-es="Actualmente trabajo como profesor adjunto en Duoc UC, donde imparto Machine Learning, Big Data y Deep Learning para estudiantes de ingeniería en informática. En este rol, me enfoco en guiar a los estudiantes a través de conceptos complejos, desarrollando currículos prácticos y basados en proyectos con frameworks modernos como PyTorch y Keras.">Currently, I work as an Assistant Professor at Duoc UC, where I teach Machine Learning, Big Data, and Deep Learning for informatics engineering students. In this role, I focus on guiding students through complex concepts by developing hands-on, project-based curricula utilizing modern frameworks like PyTorch and Keras.</p>
-                        <p class="tab__text" style="text-align: left; margin-bottom: 2rem;"
-                            data-en="I developed this interactive book (Jupyter Book), which teaches the fundamental concepts of deep learning through practical examples. 👇"
-                            data-es="He desarrollado este libro interactivo (Jupyter Book) que enseña los conceptos fundamentales del aprendizaje profundo con ejemplos prácticos. 👇">I developed this interactive book (Jupyter Book), which teaches the fundamental concepts of deep learning through practical examples. 👇</p>
-                        <a href="https://www.jorgeanais.cl/libro_aprendizaje_profundo/" class="work__img" target="_blank" rel="noopener noreferrer" style="display: block; background-color: var(--first-color); color: #fff; font-weight: var(--font-semi); text-align: center; padding: 1.5rem;">
-                            <span data-en="Deep Learning book" data-es="Libro Aprendizaje profundo">Deep Learning book</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="work__content bd-grid" id="outreach" style="margin-top: 2rem;">
-                    <div>
-                        <h3 class="tab__subtitle" style="text-align: left; margin-bottom: 1rem;" data-en="Science Communication &amp; Outreach" data-es="Comunicación Científica y Divulgación">Science Communication &amp; Outreach</h3>
-                        <p class="tab__text" style="text-align: left; margin-bottom: 2rem;"
-                            data-en-html="I have interest in making science accessible to the public. Since my undergraduate years, I have participated in outreach programs like &quot;Física itinerante&quot; and developed interactive astronomy workshops, most notably the &quot;Bling bling universe&quot; initiative. Furthermore, I have written science communication <a href=&quot;https://drive.google.com/drive/folders/1KTrBgYarZ_td92DTQbTHuxdw7D8qn5zj&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>columns for El Mercurio de Antofagasta</a> newspaper, bridging the gap between academic research and the broader community."
-                            data-es-html="Me interesa hacer que la ciencia sea accesible para el público. Desde mis años de pregrado, he participado en programas de divulgación como &quot;Física itinerante&quot; y he desarrollado talleres interactivos de astronomía, destacando la iniciativa &quot;Bling bling universe&quot;. Además, he escrito <a href=&quot;https://drive.google.com/drive/folders/1KTrBgYarZ_td92DTQbTHuxdw7D8qn5zj&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>columnas de divulgación científica para El Mercurio de Antofagasta</a>, acortando la brecha entre la investigación académica y la comunidad en general.">I have interest in making science accessible to the public. Since my undergraduate years, I have participated in outreach programs like "Física itinerante" and developed interactive astronomy workshops, most notably the "Bling bling universe" initiative. Furthermore, I have written science communication <a href="https://drive.google.com/drive/folders/1KTrBgYarZ_td92DTQbTHuxdw7D8qn5zj" target="_blank" rel="noopener noreferrer">columns for El Mercurio de Antofagasta</a> newspaper, bridging the gap between academic research and the broader community.</p>
-                        
-                        <!-- Video embed -->
-                        <div class="video-container">
-                            <iframe src="https://www.youtube-nocookie.com/embed/tO_oCO70qTA" title="Bling Bling Universe YouTube Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!--===== CONTACT =====-->
-            <!-- <section class="contact section" id="contact">
-                <h2 class="section-title">Contact</h2>
-
-                <div class="contact__container bd-grid">
-                    <form action="" class="contact__form">
-                        <input type="text" placeholder="Name" class="contact__input">
-                        <input type="mail" placeholder="Email" class="contact__input">
-                        <textarea name="" id="" cols="0" rows="10" class="contact__input"></textarea>
-                        <input type="button" value="Enviar" class="contact__button button">
-                    </form>
-                </div>
-            </section> -->
-        </main>
-
-        <!--===== FOOTER =====-->
-        <footer class="footer">
-            <p class="footer__title"></p>
-            <p class="footer__copy">
-                <a href="https://docs.google.com/spreadsheets/d/1pT7deRK2vfwigv02q4Mz054oqad2dBNPgRQMho_ZroM/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="footer__ml-link">
-                    <!-- <img src="assets/img/ml-logo.svg" alt="Mercado Libre" class="footer__ml-logo">-->
-                    Venta de Garage 🐭
+                <a class="book" href="https://www.jorgeanais.cl/libro_aprendizaje_profundo/" target="_blank" rel="noopener noreferrer">
+                    <b data-es="Aprendizaje profundo">Deep Learning</b>
+                    <span data-es="Un libro interactivo (Jupyter Book) que enseña los conceptos fundamentales del aprendizaje profundo con ejemplos prácticos.">An interactive book (Jupyter Book) that teaches the fundamental concepts of deep learning through practical examples.</span>
+                    <span class="book__open" data-es="Leer el libro">Read the book</span>
                 </a>
-            </p>
-            <p class="footer__copy"
-                data-en-html="Created by Jorge Anais | Based on <a href=&quot;https://github.com/bedimcode&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Bedimcode</a>"
-                data-es-html="Creado por Jorge Anais | Basado en <a href=&quot;https://github.com/bedimcode&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Bedimcode</a>">Created by Jorge Anais | Based on <a href="https://github.com/bedimcode" target="_blank" rel="noopener noreferrer">Bedimcode</a></p>
-            <p class="footer__copy">
-                <a href="tools.html" class="footer__tools-link" title="Personal tools">🛠 Personal tools</a>
-            </p>
-        </footer>
+            </div>
+        </section>
 
+        <!-- ===== OUTREACH ===== -->
+        <section class="section section--violet" id="outreach">
+            <div class="wrap split">
+                <div>
+                    <h2 data-es="Divulgación">Outreach</h2>
+                    <p data-es='Me interesa hacer que la ciencia sea accesible para el público. Desde mis años de pregrado, he participado en programas de divulgación como "Física itinerante" y he desarrollado talleres interactivos de astronomía, destacando la iniciativa "Bling bling universe".'>I am interested in making science accessible to the public. Since my undergraduate years, I have participated in outreach programs like "Física itinerante" and developed interactive astronomy workshops, most notably the "Bling bling universe" initiative.</p>
+                    <p data-es='Además, he escrito <a href="https://drive.google.com/drive/folders/1KTrBgYarZ_td92DTQbTHuxdw7D8qn5zj" target="_blank" rel="noopener noreferrer">columnas de divulgación científica para El Mercurio de Antofagasta</a>, acortando la brecha entre la investigación académica y la comunidad en general.'>Furthermore, I have written science communication <a href="https://drive.google.com/drive/folders/1KTrBgYarZ_td92DTQbTHuxdw7D8qn5zj" target="_blank" rel="noopener noreferrer">columns for the newspaper El Mercurio de Antofagasta</a>, bridging the gap between academic research and the broader community.</p>
+                </div>
+                <!-- The YouTube player only loads after a click -->
+                <div class="video" id="video">
+                    <a href="https://www.youtube.com/watch?v=tO_oCO70qTA" data-video="tO_oCO70qTA" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 11 11" width="66" height="66" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 0h2v1h2v1h2v1h1v1h1v3H9v1H8v1H6v1H4v1H2z"/></svg>
+                        <span data-es="Ver Bling Bling Universe">Watch Bling Bling Universe</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
 
-        <!--===== SCROLL REVEAL =====-->
-        <script src="https://unpkg.com/scrollreveal"></script>
+    <footer class="foot">
+        <div class="wrap">
+            <p data-es="Creado por Jorge Anais">Created by Jorge Anais</p>
+            <p><a href="tools.html" data-es="Herramientas personales">Personal tools</a></p>
+            <p><a href="https://docs.google.com/spreadsheets/d/1pT7deRK2vfwigv02q4Mz054oqad2dBNPgRQMho_ZroM/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Venta de Garage 🐭</a></p>
+        </div>
+    </footer>
 
-        <!--===== MAIN JS =====-->
-        <script src="assets/js/main.js"></script>
-    </body>
+    <script src="assets/js/hero-data.js"></script>
+    <script src="assets/js/hero.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
 </html>
